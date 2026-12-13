@@ -255,11 +255,59 @@ class ReservaAPITestCase(TestCase):
                 "responsavel": "Paulo",
                 "finalidade": "Aula",
                 "data": self.data_reserva.isoformat(),
-                "hora_inicio": "07:00:00",
+                "hora_inicio": "07:30:00",
                 "hora_fim": "08:00:00"
             }
         )
         self.assertEqual(resposta.status_code, 201)
+
+        # Aqui estou verificando se o laboratório permite reservas a partir das 07h30.
+    def test_permitir_reserva_no_horario_de_abertura(self):
+        resposta = self.client.post(
+            "/api/reservas/",
+            {
+                "laboratorio": self.lab2.id,
+                "responsavel": "Lucas",
+                "finalidade": "Aula",
+                "data": self.data_reserva.isoformat(),
+                "hora_inicio": "07:30:00",
+                "hora_fim": "08:30:00"
+            }
+        )
+
+        self.assertEqual(resposta.status_code, 201)
+
+    # Aqui estou verificando se reservas antes das 07h30 são bloqueadas.
+    def test_bloquear_reserva_antes_da_abertura(self):
+        resposta = self.client.post(
+            "/api/reservas/",
+            {
+                "laboratorio": self.lab2.id,
+                "responsavel": "Lucas",
+                "finalidade": "Aula",
+                "data": self.data_reserva.isoformat(),
+                "hora_inicio": "07:00:00",
+                "hora_fim": "08:00:00"
+            }
+        )
+
+        self.assertEqual(resposta.status_code, 400)
+
+    # Aqui estou verificando se reservas após as 22h30 são bloqueadas.
+    def test_bloquear_reserva_apos_fechamento(self):
+        resposta = self.client.post(
+            "/api/reservas/",
+            {
+                "laboratorio": self.lab2.id,
+                "responsavel": "Lucas",
+                "finalidade": "Aula",
+                "data": self.data_reserva.isoformat(),
+                "hora_inicio": "22:00:00",
+                "hora_fim": "23:00:00"
+            }
+        )
+
+        self.assertEqual(resposta.status_code, 400)
 
     # Aqui estou verificando se o mesmo horário pode ser reservado em outra data.
     def test_permitir_mesmo_horario_em_data_diferente(self):

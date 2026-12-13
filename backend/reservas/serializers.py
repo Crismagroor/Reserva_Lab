@@ -1,23 +1,22 @@
 
+from datetime import time
+
 from rest_framework import serializers
 from django.utils import timezone
 from .models import Laboratorio, Reserva
 
 
-# Aqui estou definindo os campos que a API vai disponibilizar dos laboratórios.
 class LaboratorioSerializer(serializers.ModelSerializer):
     class Meta:
         model = Laboratorio
         fields = '__all__'
 
 
-# Aqui estou definindo os campos e as validações das reservas.
 class ReservaSerializer(serializers.ModelSerializer):
     class Meta:
         model = Reserva
         fields = '__all__'
 
-    # Aqui estou verificando se a data da reserva não ficou no passado.
     def validate_data(self, value):
         if value < timezone.localdate():
             raise serializers.ValidationError(
@@ -25,21 +24,32 @@ class ReservaSerializer(serializers.ModelSerializer):
             )
         return value
 
-    # Aqui estou verificando os horários e se já existe outra reserva no período.
     def validate(self, data):
-        inicio = data.get('hora_inicio')
-        fim = data.get('hora_fim')
+        inicio = data.get(
+            'hora_inicio',
+            self.instance.hora_inicio if self.instance else None
+        )
+        fim = data.get(
+            'hora_fim',
+            self.instance.hora_fim if self.instance else None
+        )
 
-        if inicio is None:
-            inicio = self.instance.hora_inicio if self.instance else None
+        # Horário de funcionamento do laboratório.
+        abertura = time(7, 30)
+        fechamento = time(22, 30)
 
-        if fim is None:
-            fim = self.instance.hora_fim if self.instance else None
+        if inicio is not None and fim is not None:
+            if inicio >= fim:
+                raise serializers.ValidationError({
+                    'hora_fim': "O horário final deve ser posterior ao horário inicial."
+                })
 
-        if inicio is not None and fim is not None and inicio >= fim:
-            raise serializers.ValidationError({
-                'hora_fim': "O horário final deve ser posterior ao horário inicial."
-            })
+            if inicio < abertura or fim > fechamento:
+                raise serializers.ValidationError({
+                    'hora_inicio': (
+                        "As reservas devem ocorrer entre 07h30 e 22h30."
+                    )
+                })
 
         laboratorio = data.get(
             'laboratorio',
@@ -58,7 +68,6 @@ class ReservaSerializer(serializers.ModelSerializer):
                 hora_fim__gt=inicio
             )
 
-            # Aqui estou ignorando a própria reserva durante uma edição.
             if self.instance:
                 conflitos = conflitos.exclude(pk=self.instance.pk)
 
