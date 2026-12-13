@@ -69,6 +69,14 @@ Aplique as migrações:
 python manage.py migrate
 ```
 
+Crie um superusuário para acessar o painel administrativo:
+
+```bash
+python manage.py createsuperuser
+```
+
+Siga as instruções do terminal para definir o usuário e a senha.
+
 Carregue os laboratórios iniciais:
 
 ```bash
@@ -84,6 +92,10 @@ python manage.py runserver
 O backend estará disponível em:
 
 http://127.0.0.1:8000/
+
+O painel administrativo estará disponível em:
+
+http://127.0.0.1:8000/admin/
 
 ### 2. Frontend
 
@@ -125,7 +137,7 @@ http://localhost:3000/
 
 ## Testes automatizados
 
-O backend possui testes automatizados utilizando o APITestCase do Django REST Framework.
+O backend possui testes automatizados utilizando o Django REST Framework.
 
 Para executar os testes:
 

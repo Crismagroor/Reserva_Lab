@@ -76,7 +76,7 @@ class ReservaAPITestCase(TestCase):
                 "responsavel": "Carlos",
                 "finalidade": "Aula de física",
                 "data": self.data_reserva.isoformat(),
-                "hora_inicio": "07:00:00",
+                "hora_inicio": "07:30:00",
                 "hora_fim": "11:00:00"
             }
         )
