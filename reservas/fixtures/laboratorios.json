@@ -1,0 +1,39 @@
+
+[
+  {
+    "model": "reservas.laboratorio",
+    "pk": 1,
+    "fields": {
+      "nome": "Laboratório de Informática 1",
+      "bloco": "A",
+      "capacidade": 30
+    }
+  },
+  {
+    "model": "reservas.laboratorio",
+    "pk": 2,
+    "fields": {
+      "nome": "Laboratório de Eletrônica",
+      "bloco": "B",
+      "capacidade": 20
+    }
+  },
+  {
+    "model": "reservas.laboratorio",
+    "pk": 3,
+    "fields": {
+      "nome": "Laboratório de Redes",
+      "bloco": "C",
+      "capacidade": 25
+    }
+  },
+  {
+    "model": "reservas.laboratorio",
+    "pk": 4,
+    "fields": {
+      "nome": "Laboratório de Física",
+      "bloco": "D",
+      "capacidade": 15
+    }
+  }
+]
