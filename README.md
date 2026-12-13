@@ -21,15 +21,16 @@ O projeto utiliza Django REST Framework no backend e Next.js no frontend.
 
 ```text
 Reserva_Lab/
-├── config/
-├── reservas/
-│   └── fixtures/
-│       └── laboratorios.json
+├── backend/
+│   ├── config/
+│   ├── reservas/
+│   │   └── fixtures/
+│   │       └── laboratorios.json
+│   ├── manage.py
+│   └── requirements.txt
 ├── frontend/
 ├── venv/
-├── manage.py
-├── requirements.txt
-├── db.sqlite3
+├── .gitignore
 └── README.md
 ```
 
@@ -37,7 +38,7 @@ Reserva_Lab/
 
 ### 1. Backend
 
-Na pasta principal do projeto, abra o terminal e execute:
+Na pasta principal do projeto, abra o terminal.
 
 Criar o ambiente virtual:
 
@@ -49,6 +50,12 @@ Ativar o ambiente virtual no Windows:
 
 ```bash
 venv\Scripts\activate
+```
+
+Acessar a pasta backend:
+
+```bash
+cd backend
 ```
 
 Instalar as dependências:
@@ -81,7 +88,7 @@ http://127.0.0.1:8000/
 
 ### 2. Frontend
 
-Abra um segundo terminal e acesse a pasta frontend:
+Abra um segundo terminal na pasta principal do projeto e acesse:
 
 ```bash
 cd frontend
