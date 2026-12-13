@@ -8,7 +8,7 @@ class Laboratorio(models.Model):
     nome = models.CharField(max_length=100, unique=True)
 
     # Bloco onde o laboratório está localizado.
-    bloco = models.CharField(max_length=50)
+    bloco = models.CharField(max_length=20)
 
     # Quantidade máxima de pessoas que o laboratório comporta.
     capacidade = models.PositiveIntegerField()
