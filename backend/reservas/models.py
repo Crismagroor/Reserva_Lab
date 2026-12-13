@@ -1,8 +1,7 @@
-
 from django.db import models
 
 
-# Aqui estou criando o modelo dos laboratórios do campus que delicia de dia ai mds kkkk.
+# Aqui estou criando o modelo dos laboratórios do campus que delicia de dia ai mds kkkkkk.
 class Laboratorio(models.Model):
     # Nome do laboratório, que não pode se repetir.
     nome = models.CharField(max_length=100, unique=True)
@@ -16,10 +15,12 @@ class Laboratorio(models.Model):
     class Meta:
         # Organiza os laboratórios pelo nome.
         ordering = ['nome']
+        verbose_name = 'laboratório'
+        verbose_name_plural = 'laboratórios'
 
-    # Faz o Django mostrar o nome do laboratório.
+    # Exibe o nome do laboratório acompanhado do bloco.
     def __str__(self):
-        return self.nome
+        return f'{self.nome} (Bloco {self.bloco})'
 
 
 # Aqui estou criando o modelo responsável pelas reservas.
@@ -50,6 +51,9 @@ class Reserva(models.Model):
         # Organiza as reservas por data e horário de início.
         ordering = ['data', 'hora_inicio']
 
-    # Mostra algumas informações da reserva no painel do Django.
+    # Mostra laboratório, data e intervalo de horário da reserva.
     def __str__(self):
-        return f'{self.laboratorio} - {self.data} ({self.hora_inicio})'
+        return (
+            f'{self.laboratorio.nome} - {self.data} '
+            f'{self.hora_inicio}-{self.hora_fim}'
+        )

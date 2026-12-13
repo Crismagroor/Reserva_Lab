@@ -1,4 +1,3 @@
-
 from datetime import time
 
 from rest_framework import serializers
@@ -9,14 +8,34 @@ from .models import Laboratorio, Reserva
 class LaboratorioSerializer(serializers.ModelSerializer):
     class Meta:
         model = Laboratorio
-        fields = '__all__'
+        fields = [
+            "id",
+            "nome",
+            "bloco",
+            "capacidade",
+        ]
 
 
 class ReservaSerializer(serializers.ModelSerializer):
+    # Nome do laboratório exibido na API, somente para leitura.
+    laboratorio_nome = serializers.CharField(
+        source="laboratorio.nome", read_only=True
+    )
+
     class Meta:
         model = Reserva
-        fields = '__all__'
+        fields = [
+            "id",
+            "laboratorio",
+            "laboratorio_nome",
+            "responsavel",
+            "finalidade",
+            "data",
+            "hora_inicio",
+            "hora_fim",
+        ]
 
+    # Impede reservas em datas anteriores à data atual.
     def validate_data(self, value):
         if value < timezone.localdate():
             raise serializers.ValidationError(
@@ -60,6 +79,7 @@ class ReservaSerializer(serializers.ModelSerializer):
             self.instance.data if self.instance else None
         )
 
+        # Verifica conflitos no mesmo laboratório e na mesma data.
         if laboratorio and data_reserva and inicio and fim:
             conflitos = Reserva.objects.filter(
                 laboratorio=laboratorio,
@@ -68,6 +88,7 @@ class ReservaSerializer(serializers.ModelSerializer):
                 hora_fim__gt=inicio
             )
 
+            # Ignora a própria reserva durante uma edição.
             if self.instance:
                 conflitos = conflitos.exclude(pk=self.instance.pk)
 
