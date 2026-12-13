@@ -8,7 +8,7 @@ O projeto utiliza Django REST Framework no backend e Next.js no frontend.
 
 ### Backend
 - Python
-- Django 6.1.4
+- Django
 - Django REST Framework
 - SQLite
 
@@ -29,7 +29,6 @@ Reserva_Lab/
 │   ├── manage.py
 │   └── requirements.txt
 ├── frontend/
-├── venv/
 ├── .gitignore
 └── README.md
 ```
@@ -40,43 +39,43 @@ Reserva_Lab/
 
 Na pasta principal do projeto, abra o terminal.
 
-Criar o ambiente virtual:
+Crie o ambiente virtual:
 
 ```bash
 python -m venv venv
 ```
 
-Ativar o ambiente virtual no Windows:
+Ative o ambiente virtual no Windows:
 
 ```bash
 venv\Scripts\activate
 ```
 
-Acessar a pasta backend:
+Acesse a pasta backend:
 
 ```bash
 cd backend
 ```
 
-Instalar as dependências:
+Instale as dependências:
 
 ```bash
 pip install -r requirements.txt
 ```
 
-Aplicar as migrações:
+Aplique as migrações:
 
 ```bash
 python manage.py migrate
 ```
 
-Carregar os laboratórios iniciais:
+Carregue os laboratórios iniciais:
 
 ```bash
 python manage.py loaddata laboratorios
 ```
 
-Iniciar o servidor:
+Inicie o servidor:
 
 ```bash
 python manage.py runserver
@@ -110,6 +109,31 @@ O frontend estará disponível em:
 
 http://localhost:3000/
 
+## Funcionalidades
+
+- Listagem dos laboratórios disponíveis.
+- Visualização da agenda de cada laboratório.
+- Filtro de reservas por data.
+- Agrupamento das reservas por dia.
+- Cadastro de reservas.
+- Edição de reservas existentes.
+- Exclusão de reservas.
+- Validação de conflitos de horários.
+- Validação do horário de funcionamento dos laboratórios (07h30 às 22h30).
+- Validação de datas e horários.
+- Tratamento de erros de comunicação com o backend.
+
+## Testes automatizados
+
+O backend possui testes automatizados utilizando o APITestCase do Django REST Framework.
+
+Para executar os testes:
+
+```bash
+cd backend
+python manage.py test reservas
+```
+
 ## Comandos úteis do frontend
 
 Gerar a versão de produção:
@@ -129,15 +153,3 @@ Verificar problemas de código:
 ```bash
 npm run lint
 ```
-
-## Funcionalidades
-
-- Listagem dos laboratórios disponíveis.
-- Visualização da agenda de cada laboratório.
-- Filtro de reservas por data.
-- Agrupamento das reservas por dia.
-- Cadastro de reservas.
-- Edição de reservas existentes.
-- Exclusão de reservas.
-- Validação de conflitos de horários.
-- Tratamento de erros de comunicação com o backend.
